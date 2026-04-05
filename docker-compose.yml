@@ -1,0 +1,48 @@
+services:
+  rpa-worker:
+    build:
+      context: ./src/RPA.Worker
+      dockerfile: Dockerfile
+    container_name: cotacao-rpa-worker
+    restart: unless-stopped
+    volumes:
+      - cotacao-data:/data
+    environment:
+      - Worker__IntervaloMinutos=30
+      - Database__Path=/data/cotacoes.db
+    networks:
+      - cotacao-net
+    depends_on: []
+    # O worker roda primeiro e cria o banco; a API sobe depois
+
+  cotacao-api:
+    build:
+      context: ./src/CotacaoAPI
+      dockerfile: Dockerfile
+    container_name: cotacao-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - cotacao-data:/data
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Database__Path=/data/cotacoes.db
+    networks:
+      - cotacao-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  cotacao-data:
+    driver: local
+    # Volume compartilhado entre os dois containers — simples e suficiente
+    # para o escopo do desafio. Em produção, usaríamos PostgreSQL.
+
+networks:
+  cotacao-net:
+    driver: bridge

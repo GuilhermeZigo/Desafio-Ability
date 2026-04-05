@@ -223,4 +223,10 @@ Health check do serviço e da conexão com o banco.
 
 ---
 
-*Desenvolvido como desafio técnico — arquitetura focada em clareza, resiliência e facilidade de operação.*
+## Sobre
+
+**Desenvolvido por:** [Guilherme de Freitas](https://github.com/GuilhermeZigo)  
+**Contexto:** Desafio técnico da [Ability](https://www.ability.com.br/) para vaga de **Pleno**  
+**Foco:** Arquitetura clara, resiliência de rede, DevOps containerizado e documentação de qualidade
+
+*Projeto demonstra separação de responsabilidades, boas práticas .NET 8 e infraestrutura pronta para produção.*

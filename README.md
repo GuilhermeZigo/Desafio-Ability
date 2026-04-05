@@ -1,4 +1,4 @@
-# 📈 Cotação RPA + API
+# Cotação RPA + API
 
 Sistema automatizado de captura e disponibilização de cotações de moedas (USD, EUR, GBP) via API pública do **Banco Central do Brasil (PTAX)**, exposto através de uma Web API RESTful.
 

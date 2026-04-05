@@ -1,32 +1,85 @@
-## .NET
+# .NET & Build
 bin/
 obj/
-*.user
+out/
+dist/
+build/
+*.csproj.user
+*.sln.user
 *.suo
+*.sln.DotSettings.user
+*.user
 .vs/
-.vscode/
-*.userprefs
+.vsconfig
+Properties/launchSettings.json
 TestResults/
+*.nupkg
+*.snupkg
+packages/
+.nuget/
 
-## SQLite
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+*.swp
+*.swo
+
+# SQLite
 *.db
 *.db-shm
 *.db-wal
 
-## Publish
-publish/
-out/
+# Entity Framework
+Migrations/
 
-## Env files
+# Publish & Build outputs
+publish/
+*.dll
+*.exe
+*.pdb
+
+# Environment files
 .env
 .env.local
+.env.*.local
 *.env
+appsettings.Development.json
+appsettings.local.json
+secrets.json
+appsettings.secrets.json
 
-## OS
+# OS & Editors
 .DS_Store
 Thumbs.db
+*.log
+*.tmp
+*.temp
+.AppleDouble
+.LSOverride
 
-## Docker override
+# Docker
 docker-compose.override.yml
+.dockerignore
 
+# Credentials
+.aws/
+.ssh/
+.credentials
+
+# Node (if using npm for frontend tools)
+node_modules/
+npm-debug.log
+
+# Python (if using Python tools)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Misc
+*~
 .fake
+*.swp
